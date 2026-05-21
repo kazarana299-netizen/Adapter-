@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Menrels | Ссылки</title>
+    <style>
+        :root {
+            --primary-color: #ffffff;
+            --bg-dark: #000000;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: var(--bg-dark);
+            font-family: 'Segoe UI', Roboto, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px; /* Глубина для 3D эффектов */
+        }
+
+        /* Фоновый живой градиент */
+        .space-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+            z-index: -1;
+            animation: bgPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 0;
+        }
+
+        /* Световая вспышка при входе */
+        .flash-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 100;
+            pointer-events: none;
+            opacity: 0;
+            animation: initialFlash 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes initialFlash {
+            0% { opacity: 0; }
+            10% { opacity: 0.6; }
+            100% { opacity: 0; }
+        }
+
+        /* Эпичная 3D Карточка */
+        .glass-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            border: 1px solid rgba(255, 255, 255, 0);
+            border-radius: 50px;
+            padding: 55px 35px;
+            text-align: center;
+            width: 85%;
+            max-width: 320px;
+            transform-style: preserve-3d;
+            will-change: transform, opacity;
+            
+            opacity: 0;
+            animation: epicEntrance 3s cubic-bezier(0.15, 0.85, 0.15, 1) 0.5s forwards;
+        }
+
+        @keyframes epicEntrance {
+            0% {
+                opacity: 0;
+                transform: translateZ(-800px) rotateX(20deg) scale(0.5);
+                backdrop-filter: blur(0px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateZ(0) rotateX(0deg) scale(1);
+                backdrop-filter: blur(30px);
+                border-color: rgba(255, 255, 255, 0.1);
+                box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        /* Заголовок с серебряным переливом */
+        h1 {
+            font-weight: 200;
+            font-size: 38px;
+            text-transform: uppercase;
+            margin: 0 0 10px 0;
+            cursor: default;
+            background: linear-gradient(90deg, #ffffff, #8e9eab, #ffffff, #606c88, #ffffff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transform: translateZ(80px); /* Парит выше всех */
+            
+            letter-spacing: 30px;
+            animation: revealLetters 3.5s cubic-bezier(0.15, 0.85, 0.15, 1) 0.8s forwards, shine 4s linear infinite;
+            transition: letter-spacing 0.5s ease;
+        }
+
+        h1:hover { letter-spacing: 12px; }
+
+        @keyframes revealLetters {
+            from { letter-spacing: 35px; opacity: 0; }
+            to { letter-spacing: 8px; opacity: 1; }
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 13px;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            transform: translateZ(50px);
+            opacity: 0;
+            animation: fadeIn 2s 2s forwards;
+        }
+
+        .links-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform-style: preserve-3d;
+        }
+
+        .btn {
+            display: block;
+            padding: 18px;
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.5s cubic-bezier(0.2, 1, 0.2, 1);
+            transform: translateZ(30px);
+            opacity: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Появление кнопок с эффектом голограммы */
+        .btn:nth-child(1) { animation: hologramAppear 0.5s 2.2s forwards; }
+        .btn:nth-child(2) { animation: hologramAppear 0.5: 2.4s forwards; }
+        .btn:nth-child(3) { animation: hologramAppear 0.5s 2.6s forwards; }
+        .btn:nth-child(4) { animation: hologramAppear 0.5s 2.8s forwards; }
+
+        @keyframes hologramAppear {
+            0% { opacity: 0; transform: translateZ(100px) scale(1.1); filter: brightness(5); }
+            100% { opacity: 1; transform: translateZ(30px) scale(1); filter: brightness(1); }
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateZ(60px) scale(1.02);
+        }
+
+        /* Эффект при нажатии: кнопка становится больше */
+        .btn:active {
+            transform: translateZ(100px) scale(1.1);
+            background: rgba(255, 255, 255, 0.2);
+            transition: transform 0.1s;
+        }
+
+        .btn-desc {
+            display: block;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.3);
+            margin-top: 5px;
+        }
+
+        .footer-label {
+            margin-top: 40px;
+            font-size: 9px;
+            color: rgba(255, 255, 255, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            transform: translateZ(20px);
+            opacity: 0;
+            animation: fadeIn 2s 3s forwards;
+        }
+
+        @keyframes fadeIn { to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="space-bg"></div>
+    <div class="flash-overlay"></div>
+    <canvas id="starfield"></canvas>
+
+    <div class="glass-card" id="card">
+        <h1>Menrels</h1>
+        <p class="subtitle">Социальные системы и сервисы</p>
+        
+        <div class="links-container">
+            <a href="https://t.me/Menvpn_bot" class="btn" target="_blank">
+                MEN VPN
+                <span class="btn-desc">Технология обхода блокировок • @Menvpn_bot</span>
+            </a>
+            <a href="https://www.instagram.com/menre1s?igsh=MWFoOTB3d3V0Yms2OQ==" class="btn" target="_blank">Профиль Instagram</a>
+            <a href="https://t.me/Menrels_squad" class="btn" target="_blank">Сообщество Telegram</a>
+            <a href="https://www.tiktok.com/@menre1s?_r=1&_t=ZS-96YIMC93CMM" class="btn" target="_blank">Лента TikTok</a>
+        </div>
+
+        <div class="footer-label">Статус терминала: Онлайн</div>
+    </div>
+
+    <script>
+        // --- 3D МЕХАНИКА (МЕДЛЕННАЯ) ---
+        const card = document.getElementById('card');
+        let canTilt = false;
+        setTimeout(() => canTilt = true, 3000);
+
+        document.addEventListener('mousemove', (e) => {
+            if (!canTilt) return;
+            const x = (window.innerWidth / 2 - e.clientX) / 35; // Медленный наклон
+            const y = (window.innerHeight / 2 - e.clientY) / 35;
+            card.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+            card.style.transition = 'transform 0.1s ease-out';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = 'transform 1.2s cubic-bezier(0.23, 1, 0.32, 1)';
+        });
+
+        // --- ЗВЕЗДНОЕ НЕБО (ГИПЕРПРЫЖОК) ---
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let width, height, dpr;
+        let stars = [];
+        let speedMultiplier = 15; // Начальная скорость варп-эффекта
+
+        function resize() {
+            dpr = window.devicePixelRatio || 1;
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+            stars = Array.from({length: 120}, () => new Star());
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.size = Math.random() * 1.3 + 0.4;
+                this.speed = this.size * 0.4;
+            }
+            update() {
+                this.y += this.speed * speedMultiplier;
+                if (this.y > height) {
+                    this.y = -20;
+                    this.x = Math.random() * width;
+                }
+            }
+            draw() {
+                ctx.fillStyle = "white";
+                if (speedMultiplier > 1.5) {
+                    // Эффект вытянутых линий при гиперпрыжке
+                    ctx.globalAlpha = 0.3;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x, this.y - (speedMultiplier * 4));
+                    ctx.lineWidth = this.size;
+                    ctx.strokeStyle = "white";
+                    ctx.stroke();
+                } else {
+                    // Обычные мерцающие звезды после торможения
+                    ctx.globalAlpha = Math.random() * 0.5 + 0.5;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // Плавное торможение до нормальной скорости
+            if (speedMultiplier > 0.6) {
+                speedMultiplier -= 0.1;
+            } else {
+                speedMultiplier = 0.6;
+            }
+
+            stars.forEach(s => { s.update(); s.draw(); });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+   
